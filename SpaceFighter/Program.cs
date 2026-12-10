@@ -1,5 +1,6 @@
 ﻿
 using System.Data.Common;
+using System.Threading;
 
 namespace SpaceFighter
 {
@@ -17,10 +18,10 @@ namespace SpaceFighter
             {
                 for (int j = 0; j < space.GetLength(1); j++)
                 {
-                    if (space != prevSpace)
+                    if (space[i,j] != prevSpace[i,j])
                     {
                         Console.SetCursorPosition(j, i);
-                        Console.Write('.');
+                        Console.Write(space[i,j]);
                         prevSpace[i, j] = space[i, j];
                     }
                 }
@@ -80,6 +81,7 @@ namespace SpaceFighter
                 }
                 PrintSpace();
                 PrintBoard();
+                Thread.Sleep(10);
 
             } while (teszt != 1);
         }
