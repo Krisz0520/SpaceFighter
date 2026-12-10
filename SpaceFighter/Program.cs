@@ -28,14 +28,13 @@ namespace SpaceFighter
         }
         static void PrintBoard()
         {
-
-            for (int j = ship.Length - 1; j >= 0; j--)
+            for (int i = ship.Length - 1; i >= 0; i--)
             {
-                    if (ship[j] != prevShip[j])
+                    if (ship[i] != prevShip[i])
                     {
-                        Console.SetCursorPosition(j, Console.WindowHeight-1);
-                        Console.Write(ship[j]);
-                        prevShip[j] = ship[j];
+                        Console.SetCursorPosition(i, 0);
+                        Console.Write(ship[i]);
+                        prevShip[i] = ship[i];
                     }
             }
             
