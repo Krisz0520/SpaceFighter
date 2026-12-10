@@ -32,7 +32,7 @@ namespace SpaceFighter
             {
                     if (ship[i] != prevShip[i])
                     {
-                        Console.SetCursorPosition(i, 0);
+                        Console.SetCursorPosition(i, Console.WindowHeight-1);
                         Console.Write(ship[i]);
                         prevShip[i] = ship[i];
                     }
