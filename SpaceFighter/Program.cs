@@ -9,6 +9,19 @@ namespace SpaceFighter
         static int column = Console.WindowWidth - 1;
         static char[,] space = new char[row, column];
         static char[] ship = new char[column];
+        static char[] prevShip = new char[column];
+        static void PrintBoard()
+        {
+            for (int j = ship.Length - 1; j >= 0; j--)
+            {
+                    if (ship[j] != prevShip[j])
+                    {
+                        Console.SetCursorPosition(j, 0);
+                        Console.Write(ship[j]);
+                        prevShip[j] = ship[j];
+                    }
+            }
+        }
         static void Main(string[] args)
         {
             Console.CursorVisible = false;
@@ -16,7 +29,7 @@ namespace SpaceFighter
             int teszt = 0;
             do
             {
-                
+
                 for (int i = 0; i < column; i++)
                 {
                     ship[i] = ' ';
@@ -34,8 +47,7 @@ namespace SpaceFighter
                         status < column - 1)
                         status++;
                 }
-                Console.WriteLine(ship);
-                Console.Clear();
+                PrintBoard();
             } while (teszt != 1);
         }
     }
