@@ -14,6 +14,20 @@ namespace SpaceFighter
         static char[] ship = new char[column];
         static char[] prevShip = new char[column];
         static Random r = new Random();
+        static int destroyed = 0;
+        static int board = 1;
+        static int prevDestroyed = -1;
+        
+        static void ScoreBoard(int destroyed)
+        {
+            if (destroyed != prevDestroyed)
+            {
+                Console.SetCursorPosition(0,0);
+                Console.WriteLine($"Score: {destroyed}     ");
+                prevDestroyed = destroyed;
+            }
+        }
+        
         static void PrintSpace()
         {
             for (int i = 0; i < space.GetLength(0); i++)
@@ -78,7 +92,7 @@ namespace SpaceFighter
         {
             space[row-1, status] = 'I';
         }
-        static void Bullet()
+        static int Bullet()
         {
             for (int i = 0; i < space.GetLength(0); i++)
             {
@@ -90,7 +104,7 @@ namespace SpaceFighter
                         {
                             space[i, j] = ' ';
                             space[i - 1, j] = ' ';
-                            // destroyed ++;
+                            destroyed ++;
                         }
                         else
                         {
@@ -106,6 +120,8 @@ namespace SpaceFighter
 
                 }
             }
+            return destroyed;
+            
         }
         static int Placent(int timer)
         {
@@ -115,9 +131,6 @@ namespace SpaceFighter
             if (timer == 150) timer = 0; 
             return timer;
         }
-
-
-
         
         static void Main(string[] args)
         {
@@ -125,6 +138,7 @@ namespace SpaceFighter
             Console.CursorVisible = false;
             int status = column / 2;
             int teszt = 0;
+            destroyed = 0;
             do
             {
 
@@ -150,6 +164,7 @@ namespace SpaceFighter
                     }
                 }
                 gametimer = Placent(gametimer);
+                ScoreBoard(destroyed);
                 PrintSpace();
                 PrintBoard();
                 Thread.Sleep(10);
