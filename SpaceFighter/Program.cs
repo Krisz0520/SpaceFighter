@@ -18,6 +18,7 @@ namespace SpaceFighter
         static int destroyed = 0;
         static int prevDestroyed = -1;
         static int timerAmount = 150;
+        static int prob = 4;
 
         static int GameOver(int lost)
         {
@@ -69,8 +70,6 @@ namespace SpaceFighter
         static int EnemySpawn(int timer)
         {
             if (timer == timerAmount) {
-                
-                int prob = 4;
                 for (int j = 0; j < space.GetLength(1); j++)
                 {
                     int velszam = r.Next(0, 100);
